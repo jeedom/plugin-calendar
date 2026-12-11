@@ -34,6 +34,7 @@
     "plugins\/calendar\/core\/class\/calendar_event.class.php": {
         "Agenda": "Agenda",
         "Aucune reprogrammation car aucune occurrence suivante trouvée": "Keine Neuprogrammierung, da kein nächstes Vorkommen gefunden wurde",
+        "Calcul des occurrences interrompu (trop d\\'itérations) pour l\\'évènement": "Berechnung der Vorkommen für das Ereignis unterbrochen (zu viele Iterationen)",
         "Détails": "Einzelheiten",
         "Erreur lors de l'exécution de": "Fehler beim Ausführen",
         "Impossible de trouver l'équipement correspondant à l'id": "Das der ID entsprechende Gerät kann nicht gefunden werden",
