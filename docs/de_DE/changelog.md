@@ -4,6 +4,13 @@
 >
 >Wenn keine Informationen zum Update vorhanden sind, bedeutet dies, dass es sich ausschließlich um eine Aktualisierung der Dokumentation, der Übersetzung oder des Textes handelt.
 
+# 11/12/2026
+
+- Leistungsverbesserung: Die Berechnung der Vorkommen wird auf den angeforderten Bereich beschränkt
+- Anpassung der Feiertage über das folgende Jahr hinaus
+- Behebung von PHP-8-Warnungen
+- Behebung einer möglichen Zeitverschiebung von einer Stunde bei den stündlichen Wiederholungen nach der Umstellung auf die Sommerzeit
+
 # 12/08/2026
 
 - Behebung von zwei schwerwiegenden Fehlern, die beim Wiederherstellen eines Backups auftreten können
