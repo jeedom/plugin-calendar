@@ -9,6 +9,7 @@
 - Amélioration des performances : le calcul des occurrences est limité à la plage demandée
 - Correction des jours fériés au-delà de l'année suivante
 - Correction de warnings PHP 8
+- Correction d'un décalage d'une heure possible sur les répétitions horaires après le passage à l'heure d'été
 
 # 12/08/2026
 
