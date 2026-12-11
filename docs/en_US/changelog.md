@@ -4,6 +4,13 @@
 >
 >If there is no information about the update, it means that the update only involves documentation, translations, or text.
 
+# 11/12/2026
+
+- Performance improvement: The calculation of occurrences is limited to the requested range
+- Adjustment of holidays beyond the following year
+- Fixing PHP 8 warnings
+- Fixed a potential one-hour delay in scheduled events following the switch to daylight saving time
+
 # 12/08/2026
 
 - Fixed two fatal errors that could occur when restoring a backup
@@ -11,7 +18,7 @@
 
 # 09/06/2026
 
-- Update the `fullcalendar` library from 6.1.9 to 6.1.20
+- Library Update `fullcalendar` from 6.1.9 to 6.1.20
 
 # 08/06/2026
 
@@ -41,7 +48,7 @@
 
 # 27/11/2023
 
-- Update the `fullcalendar` library from 6.0.1 to 6.1.9
+- Library Update `fullcalendar` from 6.0.1 to 6.1.9
 - Add a **Year** view
 - The selected view is saved when saving the equipment
 
@@ -51,7 +58,7 @@
 
 # 22/12/2022
 
-- Update the `fullcalendar` library from 3.10.5 to 6.0.1
+- Library Update `fullcalendar` from 3.10.5 to 6.0.1
 - Added a **Schedule** view listing all events for the week
 - Minimum required Jeedom core version: 4.2
 

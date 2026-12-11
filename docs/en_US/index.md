@@ -57,7 +57,7 @@ In this tab, you can define the actions to be performed at the start and/or end 
 
 ![Add actions](../images/calendar_addActions.png)
 
-Actions can be standard Jeedom commands or [scenario-specific commands](https://doc.jeedom.com/fr_FR/core/4.1/scenario#Les%20commandes%20sp%C3%A9cifiques).
+Actions can be standard Jeedom commands or [specific scenario commands](https://doc.jeedom.com/en_US/core/4.1/scenario#Les%20commandes%20sp%C3%A9cifiques).
 
 >**TIP**
 >
@@ -70,8 +70,8 @@ This tab contains all the scheduling options for your event:
 - **Dates**:
   - **Start**: the event's start date.
   - **End**: Event end date *(the icon at the end of the line lets you set the event to last all day)*.
-- **Include by Date**: allows you to add a date of occurrence. You can specify multiple dates by separating them with ``, (commas)`` *(example: YYYY-MM-DD,YYYY-MM-DD)*. It is also possible to define a date range using ``: (colon)`` *(example: YYYY-MM-DD:YYYY-MM-DD)*.
-- **Include by calendar**: allows you to include occurrences based on those of another calendar or another event. For example, if you have an event ``A`` that repeats every Monday and you include it in your current event, your current event will also repeat every Monday.
+- **Include by date**: allows you to add a date for the event. You can define multiple dates by separating them with ``, (virgules)`` *(example: YYYY-MM-DD, YYYY-MM-DD)*. It is also possible to specify a date range using ``: (deux points)`` *(example: YYYY-MM-DD:YYYY-MM-DD)*.
+- **Include by calendar**: allows you to include occurrences based on those in another calendar or another event. For example, you have an event ``A``, repeated every Monday, that you include in your recurring event: then your recurring event will also be repeated every Monday.
 - **Exclude by date**: Same as **Include by date**, but used to ignore certain instances.
 - **Exclude by calendar**: allows you to exclude this event based on another calendar or event *(to prevent two conflicting events from occurring at the same time, for example)*.
 
@@ -100,7 +100,7 @@ The "Repeat" feature allows you to configure the frequency of your events exactl
 
 A calendar has several commands:
 
-- **In Progress**: Returns a comma-separated list of events currently in progress. To use this in a scenario, the simplest way is to use the *"contains"* (``matches``) or *"does not contain"* (``not matches``) operator *(example: ``[Apartment][test][In Progress] matches "/Birthday/"`` will be true if "Birthday" is in the list of current events)*.
+- **In Progress**: Returns a comma-separated list of events currently in progress. To use this in a scenario, the simplest way is to use the *"contains"* operator (``matches``) or *"does not contain"* (``not matches``) *(example: ``[Appartement][test][En cours] matches "/Anniv/"`` will be true if "Birthday" is in the list of current events)*.
 - **Add a Date**: Allows you to add a date to an event from within a scenario. You can add multiple dates by separating them with commas *(note: if you change the event’s name, you’ll need to update it in the scenario)*.
 - **Remove a Date**: Allows you to remove a date from an event within a scenario. You can remove multiple dates by separating them with commas *(note: if you change the event name, you’ll need to update it in the scenario)*.
 
