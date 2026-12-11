@@ -30,7 +30,7 @@ class calendar_event {
 
   /* Garde-fou : nombre maximum d'itérations dans la boucle de calcul des
      occurrences, pour qu'un agenda mal configuré ne bloque pas le rendu. */
-  const MAX_OCCURRENCE_LOOP = 100000;
+  const MAX_OCCURRENCE_LOOP = 1000000;
 
   public static function sortEventDate($a, $b) {
     if (strtotime($a['start']) == strtotime($b['start'])) {
@@ -174,17 +174,19 @@ class calendar_event {
    * filtrées. Si le saut calculé dépasse, il est divisé par deux jusqu'à
    * devenir sûr, sinon il est abandonné.
    *
-   * Volontairement limité aux unités de durée fixe (minutes/heures/jours/
-   * semaines) : pour mois/années le nombre d'itérations reste faible et
-   * l'arithmétique PHP sur les fins de mois n'est pas associative
-   * (31 janvier +1 mois +1 mois != 31 janvier +2 mois).
+   * Volontairement limité aux jours et semaines : pour mois/années le nombre
+   * d'itérations reste faible et l'arithmétique PHP sur les fins de mois n'est
+   * pas associative (31 janvier +1 mois +1 mois != 31 janvier +2 mois).
+   * Minutes et heures sont exclues : au passage à l'heure d'été, la boucle
+   * historique décale les occurrences tombant dans l'heure inexistante et ce
+   * décalage se propage. Un saut direct ne le reproduit pas, et le résultat
+   * dépendrait alors de la plage demandée (vue agenda et prochaine occurrence
+   * pourraient différer d'une heure).
    *
    * @return array array($startDate, $endDate)
    */
   private static function fastForwardToRange($_startDate, $_endDate, $_repeat, $_rangeStartTime, $_initStartTime, $_initEndTime) {
     $unitSeconds = array(
-      'minute' => 60, 'minutes' => 60,
-      'hour' => 3600, 'hours' => 3600,
       'day' => 86400, 'days' => 86400,
       'week' => 604800, 'weeks' => 604800,
     );
@@ -200,17 +202,11 @@ class calendar_event {
     if ($delta <= ($step * 2)) {
       return array($_startDate, $_endDate);
     }
-    $isTimeUnit = ($unitSeconds[$_repeat['unite']] < 86400);
     $steps = intval(floor($delta / $step)) - 1;
     while ($steps > 0) {
       $jump = '+' . ($steps * $freq) . ' ' . $_repeat['unite'] . ' ';
-      if ($isTimeUnit) {
-        $newStartTime = strtotime($jump . $_startDate);
-        $newEndTime = strtotime($jump . $_endDate);
-      } else {
-        $newStartTime = strtotime($jump . substr($_startDate, 0, 10) . ' ' . $_initStartTime);
-        $newEndTime = strtotime($jump . substr($_endDate, 0, 10) . ' ' . $_initEndTime);
-      }
+      $newStartTime = strtotime($jump . substr($_startDate, 0, 10) . ' ' . $_initStartTime);
+      $newEndTime = strtotime($jump . substr($_endDate, 0, 10) . ' ' . $_initEndTime);
       if ($newStartTime !== false && $newEndTime !== false
         && $newEndTime <= $_rangeStartTime
         && $newStartTime >= strtotime($_startDate)) {
