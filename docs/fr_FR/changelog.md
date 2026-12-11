@@ -4,6 +4,12 @@
 >
 >S'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 11/12/2026
+
+- Amélioration des performances : le calcul des occurrences est limité à la plage demandée
+- Correction des jours fériés au-delà de l'année suivante
+- Correction de warnings PHP 8
+
 # 12/08/2026
 
 - Correction de 2 erreurs fatales pouvant apparaître lors de la restauration d'une sauvegarde
