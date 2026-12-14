@@ -34,6 +34,7 @@
     "plugins\/calendar\/core\/class\/calendar_event.class.php": {
         "Agenda": "Calendario",
         "Aucune reprogrammation car aucune occurrence suivante trouvée": "No se reprogramó porque no se encontró la próxima aparición",
+        "Calcul des occurrences interrompu (trop d\\'itérations) pour l\\'évènement": "Cálculo de ocurrencias interrumpido (demasiadas iteraciones) para el evento",
         "Détails": "Detalles",
         "Erreur lors de l'exécution de": "Error al ejecutar",
         "Impossible de trouver l'équipement correspondant à l'id": "No se puede encontrar el equipo correspondiente a la identificación",
