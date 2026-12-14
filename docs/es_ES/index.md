@@ -57,7 +57,7 @@ En esta pestaña podrás definir las acciones que se llevarán a cabo al inicio 
 
 ![Añadir acciones](../images/calendar_addActions.png)
 
-Las acciones pueden ser comandos estándar de Jeedom o bien [comandos específicos de escenario](https://doc.jeedom.com/fr_FR/core/4.1/scenario#Les%20commandes%20sp%C3%A9cifiques).
+Las acciones pueden ser comandos estándar de Jeedom o bien [comandos específicos de escenarios](https://doc.jeedom.com/es_ES/core/4.1/scenario#Les%20commandes%20sp%C3%A9cifiques).
 
 >**CONSEJO**
 >
@@ -70,8 +70,8 @@ En esta pestaña se encuentra toda la gestión temporal de tu evento:
 - **Fechas**:
   - **Inicio**: fecha de inicio del evento.
   - **Fin**: fecha de finalización del evento *(el icono al final de la línea permite configurar el evento para que dure todo el día)*.
-- **Incluir por fecha**: permite añadir una fecha de ocurrencia. Puedes definir varias separándolas con ``, (comas)`` *(ejemplo: AAAA-MM-DD,AAAA-MM-DD)*. También es posible definir un intervalo de fechas con «: (dos puntos)» *(ejemplo: AAAA-MM-DD:AAAA-MM-DD)*.
-- **Incluir según el calendario**: permite incluir entradas en función de las de otro calendario o de otro evento. Por ejemplo, si tienes un evento «A», que se repite todos los lunes, y lo incluyes en tu evento actual, tu evento actual también se repetirá todos los lunes.
+- **Incluir por fecha**: permite añadir una fecha de ocurrencia. Puedes definir varias separándolas con ``, (virgules)`` *(ejemplo: AAAA-MM-DD, AAAA-MM-DD)*. También es posible definir un intervalo de fechas con ``: (deux points)`` *(ejemplo: AAAA-MM-DD:AAAA-MM-DD)*.
+- **Incluir por agenda**: permite incluir entradas en función de las de otra agenda o de otro evento. Por ejemplo, tienes un evento ``A``, que se repite todos los lunes, y que incluyes en tu evento actual: de este modo, tu evento actual también se repetirá todos los lunes.
 - **Excluir por fecha**: igual que **Incluir por fecha**, pero para ignorar entradas.
 - **Excluir por agenda**: permite excluir este evento en función de otra agenda o evento *(por ejemplo, para evitar que dos eventos contradictorios coincidan)*.
 
@@ -100,7 +100,7 @@ La repetición te permitirá configurar la frecuencia de tus eventos exactamente
 
 Una agenda tiene varios comandos:
 
-- **En curso**: muestra la lista de eventos en curso separados por comas. Para utilizarlo en un escenario, lo más sencillo es emplear el operador *«contiene»* (``matches``) o *«no contiene»* (``not matches``) *(ejemplo: ``[Piso][prueba][En curso] matches "/Cumpleaños/"`` será verdadero si en la lista de eventos en curso aparece «Cumpleaños»)*.
+- **En curso**: muestra la lista de eventos en curso separados por comas. Para utilizarlo en un escenario, lo más sencillo es emplear el operador *«contiene»* (``matches``) o *«no contiene»* (``not matches``) *(ejemplo: ``[Appartement][test][En cours] matches "/Anniv/"`` será cierto si en la lista de eventos en curso aparece «Cumpleaños»)*.
 - **Añadir una fecha**: permite, desde un escenario, añadir una fecha a un evento. Puedes añadir varias fechas separándolas con comas *(atención: si cambias el nombre del evento, tendrás que modificarlo en el escenario)*.
 - **Eliminar una fecha**: permite, desde un escenario, eliminar una fecha de un evento. Puedes eliminar varias fechas separándolas con comas *(atención: si cambias el nombre del evento, tendrás que modificarlo en el escenario)*.
 

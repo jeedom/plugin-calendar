@@ -4,6 +4,13 @@
 >
 >Si no hay información sobre la actualización, es porque esta se refiere únicamente a la actualización de la documentación, la traducción o el texto.
 
+# 11/12/2026
+
+- Mejora del rendimiento: el recuento de ocurrencias se limita al intervalo solicitado
+- Corrección de los días festivos más allá del año siguiente
+- Corrección de avisos de PHP 8
+- Se ha corregido un posible desfase de una hora en las repeticiones programadas tras el cambio al horario de verano
+
 # 12/08/2026
 
 - Se han corregido dos errores graves que podían producirse al restaurar una copia de seguridad

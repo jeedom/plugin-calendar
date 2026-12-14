@@ -57,7 +57,7 @@ Auf dieser Registerkarte können Sie die Aktionen festlegen, die zu Beginn und/o
 
 ![Aktionen hinzufügen](../images/calendar_addActions.png)
 
-Aktionen können entweder Standardbefehle von Jeedom oder [szenariospezifische Befehle](https://doc.jeedom.com/fr_FR/core/4.1/scenario#Les%20commandes%20sp%C3%A9cifiques) sein.
+Aktionen können entweder Standardbefehle von Jeedom sein oder [spezifische Szenariobefehle](https://doc.jeedom.com/de_DE/core/4.1/scenario#Les%20commandes%20sp%C3%A9cifiques).
 
 >**TIPP**
 >
@@ -70,8 +70,8 @@ In diesem Reiter finden Sie die gesamte Zeitplanung für Ihre Veranstaltung:
 - **Termine**:
   - **Beginn**: Startdatum der Veranstaltung.
   - **Ende**: Enddatum der Veranstaltung *(mit dem Symbol am Zeilenende können Sie die Veranstaltung auf den ganzen Tag festlegen)*.
-- **Nach Datum einbeziehen**: Ermöglicht das Hinzufügen eines Datums. Sie können mehrere Daten angeben, indem Sie diese durch ``, (Kommas)`` trennen *(Beispiel: JJJJ-MM-TT,JJJJ-MM-TT)*. Es ist auch möglich, einen Datumsbereich mit einem „:“ (Doppelpunkt) festzulegen *(Beispiel: JJJJ-MM-TT:JJJJ-MM-TT)*.
-- **Nach Kalender einbeziehen**: Ermöglicht es, Termine basierend auf denen eines anderen Kalenders oder eines anderen Ereignisses einzubeziehen. Wenn Sie beispielsweise ein Ereignis „A“ haben, das sich jeden Montag wiederholt, und Sie dieses in Ihr aktuelles Ereignis einbeziehen, wird Ihr aktuelles Ereignis ebenfalls jeden Montag wiederholt.
+- **Nach Datum einbeziehen**: Ermöglicht das Hinzufügen eines Datums, an dem ein Ereignis stattfindet. Sie können mehrere Daten festlegen, indem Sie diese durch ``, (virgules)`` *(Beispiel: JJJJ-MM-TT, JJJJ-MM-TT)*. Es ist auch möglich, einen Datumsbereich mit ``: (deux points)`` *(Beispiel: JJJJ-MM-TT:JJJJ-MM-TT)*.
+- **Nach Kalender einbeziehen**: Ermöglicht es, Termine basierend auf denen eines anderen Kalenders oder eines anderen Ereignisses einzubeziehen. Beispielsweise haben Sie ein Ereignis ``A``, das sich jeden Montag wiederholt und das Sie in Ihr aktuelles Ereignis einfügen: Dann wiederholt sich Ihr aktuelles Ereignis ebenfalls jeden Montag.
 - **Nach Datum ausschließen**: Wie **Nach Datum einbeziehen**, jedoch zum Ausschluss bestimmter Vorkommen.
 - **Nach Kalender ausschließen**: Ermöglicht es, dieses Ereignis basierend auf einem anderen Kalender oder Ereignis auszuschließen *(um beispielsweise zu vermeiden, dass zwei widersprüchliche Ereignisse gleichzeitig stattfinden)*.
 
@@ -100,7 +100,7 @@ Mit der Wiederholungsfunktion können Sie die Häufigkeit Ihrer Ereignisse genau
 
 Ein Kalender verfügt über mehrere Befehle:
 
-- **Laufend**: Gibt eine durch Kommas getrennte Liste der laufenden Ereignisse aus. Um dies in einem Szenario zu verwenden, ist es am einfachsten, den Operator *„enthält“* (``matches``) oder *„enthält nicht“* (``not matches``) zu verwenden *(Beispiel: ``[Wohnung][Test][Laufend] matches „/Geburtstag/“`` ist wahr, wenn in der Liste der laufenden Ereignisse „Geburtstag“ enthalten ist)*.
+- **Laufend**: Gibt eine durch Kommas getrennte Liste der laufenden Ereignisse aus. Um dies in einem Szenario zu verwenden, ist es am einfachsten, den Operator *„enthält“* zu verwenden (``matches``) oder *„enthält nicht“* (``not matches``) *(Beispiel: ``[Appartement][test][En cours] matches "/Anniv/"`` ist wahr, wenn in der Liste der laufenden Ereignisse „Geburtstag“ enthalten ist)*.
 - **Datum hinzufügen**: Ermöglicht es, innerhalb eines Szenarios einem Ereignis ein Datum hinzuzufügen. Sie können mehrere Daten hinzufügen, indem Sie diese durch Kommas trennen *(Achtung: Wenn Sie den Namen des Ereignisses ändern, müssen Sie diesen auch im Szenario anpassen)*.
 - **Ein Datum entfernen**: Ermöglicht es, innerhalb eines Szenarios ein Datum aus einem Ereignis zu entfernen. Sie können mehrere Daten entfernen, indem Sie diese durch Kommas trennen *(Achtung: Wenn Sie den Namen des Ereignisses ändern, müssen Sie dies auch im Szenario anpassen)*.
 
