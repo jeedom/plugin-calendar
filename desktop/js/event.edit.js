@@ -23,6 +23,16 @@ eventEditModal._ac = new AbortController()
 
 jeedomUtils.datePickerInit('Y-m-d H:i')
 
+// On mobile/tablet, flatpickr hides the input and displays a native datetime field:
+// values set by code must be passed to flatpickr to be displayed
+function syncEventDatePickers() {
+  eventEditModal.querySelectorAll('input.in_datepicker[data-l1key]').forEach(_input => {
+    if (_input._flatpickr && _input._flatpickr.isMobile) {
+      _input._flatpickr.setDate(_input.value, false)
+    }
+  })
+}
+
 eventEditModal.addEventListener('click', function(event) {
   let _target = null
 
@@ -91,6 +101,7 @@ eventEditModal.addEventListener('click', function(event) {
     }
     eventStart.jeeValue(startDate + ' 00:00:00')
     eventEditModal.querySelector('.calendarAttr[data-l1key="endDate"]').jeeValue(startDate + ' 23:59:00')
+    syncEventDatePickers()
     eventEditModal.addClass('jeeDialogNoCloseBackdrop')
     return
   }
@@ -393,6 +404,7 @@ eventEditModal.querySelector('.calendarAttr[data-l1key="cmd_param"][data-l2key="
 })
 
 eventEditModal.querySelector('#div_eventEdit').setJeeValues(_calendarEvent, '.calendarAttr')
+syncEventDatePickers()
 
 for (const type of ['start', 'end']) {
   if (isset(_calendarEvent.cmd_param) && isset(_calendarEvent.cmd_param[type])) {
