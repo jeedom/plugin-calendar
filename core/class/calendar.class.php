@@ -83,6 +83,7 @@ class calendar extends eqLogic {
 				}
 			}
 		} catch (Exception $e) {
+			log::add(__CLASS__, 'error', $eqLogic->getHumanName() . ' ' . __("Erreur lors du traitement de l'évènement", __FILE__) . ' ' . $event->getId() . ' : ' . $e->getMessage());
 		}
 	}
 

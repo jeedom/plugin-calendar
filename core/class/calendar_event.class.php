@@ -692,6 +692,7 @@ class calendar_event {
         $this->doAction('end');
       }
     } catch (Exception $e) {
+      log::add('calendar', 'error', $eqLogic->getHumanName() . ' ' . __("Erreur lors de la sauvegarde de l'évènement", __FILE__) . ' ' . $this->getId() . ' : ' . $e->getMessage());
     }
     DB::save($this, true);
     $cmd = $eqLogic->getCmd('info', 'in_progress');
@@ -732,6 +733,7 @@ class calendar_event {
     $eqLogic = $this->getEqLogic();
     $cmd = $eqLogic->getCmd('info', 'in_progress');
     if (is_object($cmd)) {
+      log::add('calendar', 'debug', $eqLogic->getHumanName() . ' ' . __('Mise à jour de la commande En cours', __FILE__));
       $cmd->event($cmd->execute());
     }
     $actions = $this->getCmd_param($_action);
@@ -742,9 +744,10 @@ class calendar_event {
           if (isset($action['options'])) {
             $options = $action['options'];
           }
+          log::add('calendar', 'debug', $eqLogic->getHumanName() . ' ' . __("Exécution de l'action", __FILE__) . ' ' . $action['cmd'] . ' (' . __('options', __FILE__) . ' : ' . json_encode($options) . ')');
           scenarioExpression::createAndExec('action', $action['cmd'], $options);
         } catch (Exception $e) {
-          log::add('calendar', 'error', $eqLogic->getHumanName() . __("Erreur lors de l'exécution de", __FILE__) . ' ' . $action['cmd'] . '. ' . __('Détails', __FILE__) . ' : ' . $e->getMessage());
+          log::add('calendar', 'error', $eqLogic->getHumanName() . ' ' . __("Erreur lors de l'exécution de", __FILE__) . ' ' . $action['cmd'] . '. ' . __('Détails', __FILE__) . ' : ' . $e->getMessage());
         }
       }
     }
