@@ -241,13 +241,18 @@ class calendar_event {
     );
   }
 
+  public function getLogContext($_eqLogic) {
+    return $_eqLogic->getHumanName() . ' [event_id=' . $this->getId() . '] ';
+  }
+
   public function reschedule() {
     $next = $this->nextOccurrence();
+    $context = $this->getLogContext($this->getEqLogic());
     if ($next === null || $next === false) {
-      log::add('calendar', 'debug', $this->getEqLogic()->getHumanName() . ' ' . __('Aucune reprogrammation car aucune occurrence suivante trouvée', __FILE__));
+      log::add('calendar', 'debug', $context . __('Aucune reprogrammation car aucune occurrence suivante trouvée', __FILE__));
       return;
     }
-    log::add('calendar', 'debug', $this->getEqLogic()->getHumanName() . ' ' . __('Reprogrammation à', __FILE__) . ' : ' . print_r($next, true) . ' ' . __('de', __FILE__) . ' : ' . print_r($this, true));
+    log::add('calendar', 'debug', $context . __('Reprogrammation à', __FILE__) . ' : ' . $next);
     $cron = cron::byClassAndFunction('calendar', 'pull', array('event_id' => intval($this->getId())));
     if ($next != null) {
       if (!is_object($cron)) {
@@ -692,6 +697,7 @@ class calendar_event {
         $this->doAction('end');
       }
     } catch (Exception $e) {
+      calendar::logException($this->getLogContext($eqLogic) . 'postSave', $e);
     }
     DB::save($this, true);
     $cmd = $eqLogic->getCmd('info', 'in_progress');
@@ -716,7 +722,9 @@ class calendar_event {
 
   public function doAction($_action = 'start') {
     $eqLogic = $this->getEqLogic();
+    $context = $this->getLogContext($eqLogic) . '[' . $_action . '] ';
     if ($eqLogic->getIsEnable() == 0) {
+      log::add('calendar', 'debug', $context . __('Agenda désactivé', __FILE__));
       $this->setCmd_param('in_progress', 0);
       DB::save($this, true);
       return;
@@ -732,20 +740,31 @@ class calendar_event {
     $eqLogic = $this->getEqLogic();
     $cmd = $eqLogic->getCmd('info', 'in_progress');
     if (is_object($cmd)) {
+      log::add('calendar', 'debug', $context . __('Mise à jour de la commande En cours', __FILE__));
       $cmd->event($cmd->execute());
+    } else {
+      log::add('calendar', 'debug', $context . __('Commande En cours introuvable', __FILE__));
     }
     $actions = $this->getCmd_param($_action);
-    if (is_array($actions)) {
-      foreach ($actions as $action) {
-        try {
-          $options = array();
-          if (isset($action['options'])) {
-            $options = $action['options'];
-          }
-          scenarioExpression::createAndExec('action', $action['cmd'], $options);
-        } catch (Exception $e) {
-          log::add('calendar', 'error', $eqLogic->getHumanName() . __("Erreur lors de l'exécution de", __FILE__) . ' ' . $action['cmd'] . '. ' . __('Détails', __FILE__) . ' : ' . $e->getMessage());
-        }
+    $count = is_array($actions) ? count($actions) : 0;
+    if ($count == 0) {
+      log::add('calendar', 'debug', $context . __('Aucune action configurée', __FILE__));
+      return true;
+    }
+    $position = 0;
+    foreach ($actions as $action) {
+      $options = $action['options'] ?? array();
+      $command = $action['cmd'] ?? null;
+      // Ne pas écrire les arguments des fonctions ou les options libres dans le log.
+      $label = is_string($command) && preg_match('/^(#[0-9]+#|[a-zA-Z][a-zA-Z0-9_]*)$/D', $command) ? $command : __('Expression', __FILE__);
+      $actionContext = $context . '[' . ++$position . '/' . $count . '] ' . $label;
+      try {
+        $flags = sprintf(' (enable=%d, background=%d)', $options['enable'] ?? 1, $options['background'] ?? 0);
+        log::add('calendar', 'debug', $actionContext . ' - ' . __('Appel au Core', __FILE__) . $flags);
+        scenarioExpression::createAndExec('action', $command, $options);
+        log::add('calendar', 'debug', $actionContext . ' - ' . __('Retour du Core', __FILE__));
+      } catch (Exception $e) {
+        calendar::logException($actionContext, $e);
       }
     }
     return true;

@@ -32,7 +32,9 @@ class calendar extends eqLogic {
 			return;
 		}
 		$eqLogic = $event->getEqLogic();
+		$context = $event->getLogContext($eqLogic);
 		if ($eqLogic->getIsEnable() == 0) {
+			log::add(__CLASS__, 'debug', $context . __('Agenda désactivé', __FILE__));
 			return;
 		}
 		$nowtime = strtotime('now');
@@ -54,36 +56,42 @@ class calendar extends eqLogic {
 			$startDate = null;
 			$endDate = null;
 		}
-		log::add(__CLASS__, 'debug', $eqLogic->getHumanName() . ' ' . __('Reprogrammation', __FILE__));
+		log::add(__CLASS__, 'debug', $context . __('Reprogrammation', __FILE__));
 		$event->reschedule();
-		log::add(__CLASS__, 'debug', $eqLogic->getHumanName() . ' ' . __('Analyse de l\'évènement', __FILE__) . ' : ' . print_r($event, true));
+		log::add(__CLASS__, 'debug', $context . __('Analyse de l\'évènement', __FILE__) . ' : ' . $event->getStartDate() . ' - ' . $event->getEndDate());
 		try {
 			if (jeedom::isDateOk()) {
 				$results = $event->calculOccurrence($startDate, $endDate);
 				if (count($results) == 0) {
-					log::add(__CLASS__, 'debug', $eqLogic->getHumanName() . ' ' . __('Aucune programmation trouvée, exécution des actions de fin', __FILE__));
+					log::add(__CLASS__, 'debug', $context . __('Aucune programmation trouvée, exécution des actions de fin', __FILE__));
 					$event->doAction('end');
 					return null;
 				}
-				log::add(__CLASS__, 'debug', $eqLogic->getHumanName() . ' ' . __('Recherche de l\'action à exécuter (début ou fin)', __FILE__));
+				log::add(__CLASS__, 'debug', $context . __('Recherche de l\'action à exécuter (début ou fin)', __FILE__));
 				for ($i = 0; $i < count($results); $i++) {
 					if ((strtotime($results[$i]['end']) + 300) <= $nowtime) {
 						continue;
 					}
 					if (strtotime($results[$i]['start']) <= $nowtime && strtotime($results[$i]['end']) > $nowtime) {
-						log::add(__CLASS__, 'debug', $eqLogic->getHumanName() . ' ' . __('Action de début', __FILE__));
+						log::add(__CLASS__, 'debug', $context . __('Action de début', __FILE__));
 						$event->doAction('start');
 						break;
 					}
 					if (strtotime($results[$i]['end']) <= $nowtime && (!isset($results[$i + 1]) || strtotime($results[$i + 1]['start']) > $nowtime)) {
-						log::add(__CLASS__, 'debug', $eqLogic->getHumanName() . ' ' . __('Action de fin', __FILE__));
+						log::add(__CLASS__, 'debug', $context . __('Action de fin', __FILE__));
 						$event->doAction('end');
 						break;
 					}
 				}
 			}
 		} catch (Exception $e) {
+			self::logException($context . 'pull', $e);
 		}
+	}
+
+	public static function logException($_context, Exception $_exception) {
+		// Le message et la trace peuvent contenir les paramètres des actions.
+		log::add(__CLASS__, 'error', sprintf('%s - %s (%s:%d)', $_context, get_class($_exception), basename($_exception->getFile()), $_exception->getLine()));
 	}
 
 	public static function start() {
