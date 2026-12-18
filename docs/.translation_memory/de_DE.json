@@ -97,6 +97,7 @@
     "Correction de bugs": "Fehlerbehebungen",
     "Correction de plusieurs anomalies d'affichage dans la liste des évènements": "Behebung mehrerer Anzeigefehler in der Ereignisliste",
     "Correction de warnings PHP 8": "Behebung von PHP-8-Warnungen",
+    "Correction des dates de l'onglet Programmation qui apparaissaient vides (jj/mm/aaaa --:--) à la modification d'un évènement sur mobile ou tablette.": "Die Datumsangaben auf der Registerkarte „Planung“, die beim Bearbeiten eines Ereignisses auf einem Smartphone oder Tablet leer angezeigt wurden (TT/MM/JJJJ --:--), wurden korrigiert.",
     "Correction des jours fériés au-delà de l'année suivante": "Anpassung der Feiertage über das folgende Jahr hinaus",
     "Correction mineure de l'interface": "Kleinere Schnittstellenkorrektur",
     "Création d'un évènement": "Erstellung einer Veranstaltung",

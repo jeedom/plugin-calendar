@@ -97,6 +97,7 @@
     "Correction de bugs": "Bugfix",
     "Correction de plusieurs anomalies d'affichage dans la liste des évènements": "Fixed several display issues in the event list",
     "Correction de warnings PHP 8": "Fixing PHP 8 warnings",
+    "Correction des dates de l'onglet Programmation qui apparaissaient vides (jj/mm/aaaa --:--) à la modification d'un évènement sur mobile ou tablette.": "Fixed an issue where dates on the \"Schedule\" tab appeared blank (dd/mm/yyyy --:--) when editing an event on a mobile device or tablet.",
     "Correction des jours fériés au-delà de l'année suivante": "Adjustment of holidays beyond the following year",
     "Correction mineure de l'interface": "Minor interface fix",
     "Création d'un évènement": "Creation of an event",
