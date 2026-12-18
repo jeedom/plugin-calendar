@@ -24,6 +24,7 @@
         "Calendrier": "Calendario",
         "Date (AAAA-MM-JJ)": "Fecha (AAAA-MM-DD)",
         "En cours": "En curso",
+        "Erreur lors du traitement de l'évènement": "Error al procesar el evento",
         "Nom évènement": "Nombre del evento",
         "Recherche de l\\'action à exécuter (début ou fin)": "Encontrar la acción a realizar (inicio o final)",
         "Reprogrammation": "Reprogramación",
@@ -37,14 +38,18 @@
         "Calcul des occurrences interrompu (trop d\\'itérations) pour l\\'évènement": "Cálculo de ocurrencias interrumpido (demasiadas iteraciones) para el evento",
         "Détails": "Detalles",
         "Erreur lors de l'exécution de": "Error al ejecutar",
+        "Erreur lors de la sauvegarde de l'évènement": "Error al guardar el evento",
+        "Exécution de l'action": "Ejecución de la acción",
         "Impossible de trouver l'équipement correspondant à l'id": "No se puede encontrar el equipo correspondiente a la identificación",
         "L'id de l'équipement ne peut être vide": "El ID del equipo no puede estar vacío",
         "L'unité de répétition ne peut être vide": "La unidad de repetición no puede estar vacía",
         "La date de début d'évènement ne peut être postérieure ou égale à la date de fin": "La fecha de inicio del evento no puede ser posterior o igual a la fecha de finalización",
         "La fréquence de répétition ne peut être vide, nulle ou négative": "La frecuencia de repetición no puede ser vacía, cero o negativa",
         "Le nom de l'évènement ne peut être vide": "El nombre del evento no puede estar vacío",
+        "Mise à jour de la commande En cours": "Actualización del pedido: En curso",
         "Reprogrammation à": "Reprogramando a",
-        "de": "de"
+        "de": "de",
+        "options": "opciones"
     },
     "plugins\/calendar\/core\/template\/dashboard\/event.html": {
         "Etes-vous sûr de vouloir supprimer l\\'occurence du #start# de l\\'évènement #name#?": "¿Está seguro de que desea eliminar la ocurrencia de #start# del evento #name#?",

@@ -24,6 +24,7 @@
         "Calendrier": "Calendrier",
         "Date (AAAA-MM-JJ)": "Date (AAAA-MM-JJ)",
         "En cours": "En cours",
+        "Erreur lors du traitement de l'évènement": "Errore durante l'elaborazione dell'evento",
         "Nom évènement": "Nom évènement",
         "Recherche de l\\'action à exécuter (début ou fin)": "Recherche de l\\'action à exécuter (début ou fin)",
         "Reprogrammation": "Reprogrammation",
@@ -37,14 +38,18 @@
         "Calcul des occurrences interrompu (trop d\\'itérations) pour l\\'évènement": "Calcolo delle occorrenze interrotto (troppe iterazioni) per l'evento",
         "Détails": "Détails",
         "Erreur lors de l'exécution de": "Erreur lors de l'exécution de",
+        "Erreur lors de la sauvegarde de l'évènement": "Errore durante il salvataggio dell'evento",
+        "Exécution de l'action": "Esecuzione dell'azione",
         "Impossible de trouver l'équipement correspondant à l'id": "Impossible de trouver l'équipement correspondant à l'id",
         "L'id de l'équipement ne peut être vide": "L'id de l'équipement ne peut être vide",
         "L'unité de répétition ne peut être vide": "L'unité de répétition ne peut être vide",
         "La date de début d'évènement ne peut être postérieure ou égale à la date de fin": "La date de début d'évènement ne peut être postérieure ou égale à la date de fin",
         "La fréquence de répétition ne peut être vide, nulle ou négative": "La fréquence de répétition ne peut etre vide, nulle ou négative",
         "Le nom de l'évènement ne peut être vide": "Le nom de l'évènement ne peut être vide",
+        "Mise à jour de la commande En cours": "Aggiornamento dello stato dell'ordine: In corso",
         "Reprogrammation à": "Reprogrammation à",
-        "de": "de"
+        "de": "de",
+        "options": "opzioni"
     },
     "plugins\/calendar\/core\/template\/dashboard\/event.html": {
         "Etes-vous sûr de vouloir supprimer l\\'occurence du #start# de l\\'évènement #name#?": "Sei sicuro di voler eliminare l'occorrenza di #start# dall'evento #name#?",

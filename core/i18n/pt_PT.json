@@ -24,6 +24,7 @@
         "Calendrier": "Calendário",
         "Date (AAAA-MM-JJ)": "Data (AAAA-MM-DD)",
         "En cours": "Em andamento",
+        "Erreur lors du traitement de l'évènement": "Erro ao processar o evento",
         "Nom évènement": "Nome do evento",
         "Recherche de l\\'action à exécuter (début ou fin)": "Encontrar a ação a ser executada (início ou fim)",
         "Reprogrammation": "Reprogramando",
@@ -37,14 +38,18 @@
         "Calcul des occurrences interrompu (trop d\\'itérations) pour l\\'évènement": "Cálculo de ocorrências interrompido (demasiadas iterações) para o evento",
         "Détails": "Detalhes",
         "Erreur lors de l'exécution de": "Erro ao executar",
+        "Erreur lors de la sauvegarde de l'évènement": "Erro ao guardar o evento",
+        "Exécution de l'action": "Execução da ação",
         "Impossible de trouver l'équipement correspondant à l'id": "Não foi possível encontrar o equipamento correspondente ao id",
         "L'id de l'équipement ne peut être vide": "A ID do equipamento não pode estar vazia",
         "L'unité de répétition ne peut être vide": "A unidade de repetição não pode estar vazia",
         "La date de début d'évènement ne peut être postérieure ou égale à la date de fin": "A data de início do evento não pode ser posterior ou igual à data de término",
         "La fréquence de répétition ne peut être vide, nulle ou négative": "A frequência de repetição não pode estar vazia, zero ou negativa",
         "Le nom de l'évènement ne peut être vide": "O nome do evento não pode estar vazio",
+        "Mise à jour de la commande En cours": "Atualização do pedido: Em curso",
         "Reprogrammation à": "Reprogramação para",
-        "de": "de"
+        "de": "de",
+        "options": "opções"
     },
     "plugins\/calendar\/core\/template\/dashboard\/event.html": {
         "Etes-vous sûr de vouloir supprimer l\\'occurence du #start# de l\\'évènement #name#?": "Tem a certeza de que deseja eliminar a ocorrência do #start# do evento #name#?",

@@ -24,6 +24,7 @@
         "Calendrier": "Calendar",
         "Date (AAAA-MM-JJ)": "Date (YYYY-MM-DD)",
         "En cours": "In progress",
+        "Erreur lors du traitement de l'évènement": "Error processing the event",
         "Nom évènement": "Event name",
         "Recherche de l\\'action à exécuter (début ou fin)": "Finding the action to perform (start or end)",
         "Reprogrammation": "Reprogramming",
@@ -37,14 +38,18 @@
         "Calcul des occurrences interrompu (trop d\\'itérations) pour l\\'évènement": "Occurrence count interrupted (too many iterations) for the event",
         "Détails": "Details",
         "Erreur lors de l'exécution de": "Error while executing",
+        "Erreur lors de la sauvegarde de l'évènement": "Error saving the event",
+        "Exécution de l'action": "Executing the action",
         "Impossible de trouver l'équipement correspondant à l'id": "Unable to find the equipment corresponding to the id",
         "L'id de l'équipement ne peut être vide": "Equipment ID cannot be empty",
         "L'unité de répétition ne peut être vide": "Repeat unit cannot be empty",
         "La date de début d'évènement ne peut être postérieure ou égale à la date de fin": "The start date of the event cannot be later than or equal to the end date",
         "La fréquence de répétition ne peut être vide, nulle ou négative": "The repetition frequency cannot be empty, zero or negative",
         "Le nom de l'évènement ne peut être vide": "Event name cannot be empty",
+        "Mise à jour de la commande En cours": "Command Update: In Progress",
         "Reprogrammation à": "Reprogramming to",
-        "de": "from"
+        "de": "from",
+        "options": "options"
     },
     "plugins\/calendar\/core\/template\/dashboard\/event.html": {
         "Etes-vous sûr de vouloir supprimer l\\'occurence du #start# de l\\'évènement #name#?": "Are you sure you want to delete the #start# occurrence of the #name# event?",
